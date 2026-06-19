@@ -58,7 +58,6 @@ def latest_check():
             LIMIT 1
         """).fetchone()
 
-        if row is None:
-            return None
+        if row is None: return None
 
         return dict(row)

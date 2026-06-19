@@ -10,9 +10,14 @@ from config import (
     FRAME_2_PATH,
     SECONDS_BETWEEN_FRAMES,
     MOTION_THRESHOLD,
+    ROI_X1,
+    ROI_X2,
+    ROI_Y1,
+    ROI_Y2,
 )
 
 
+# TODO: add retries
 def grab_frame(path: str) -> bool:
     cmd = [
         "ffmpeg",
@@ -47,13 +52,8 @@ def calc_motion_score(frame1_path: str, frame2_path: str) -> float:
     if img1 is None or img2 is None:
         return 0
 
-    h, w, _ = img1.shape
-
-    y1, y2 = int(h * 0.15), int(h * 0.65)
-    x1, x2 = int(w * 0.20), int(w * 0.80)
-
-    roi1 = img1[y1:y2, x1:x2]
-    roi2 = img2[y1:y2, x1:x2]
+    roi1 = img1[ROI_Y1:ROI_Y2, ROI_X1:ROI_X2]
+    roi2 = img2[ROI_Y1:ROI_Y2, ROI_X1:ROI_X2]
 
     gray1 = cv2.cvtColor(roi1, cv2.COLOR_BGR2GRAY)
     gray2 = cv2.cvtColor(roi2, cv2.COLOR_BGR2GRAY)
@@ -65,6 +65,10 @@ def calc_motion_score(frame1_path: str, frame2_path: str) -> float:
 
     motion_pixels = cv2.countNonZero(thresh)
     total_pixels = thresh.shape[0] * thresh.shape[1]
+
+    debug = img2.copy()
+    cv2.rectangle(debug, (ROI_X1, ROI_Y1), (ROI_X2, ROI_Y2), (0, 0, 255), 3)
+    cv2.imwrite("debug_roi.jpg", debug)
 
     return motion_pixels / total_pixels
 
