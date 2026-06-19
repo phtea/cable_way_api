@@ -1,0 +1,2 @@
+up:
+	venv/bin/uvicorn app:app --reload
