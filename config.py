@@ -1,4 +1,4 @@
-URL = "https://msk.rtsp.me/IiYMwz8Yv7raBS_iJEz7IA/1781911380/hls/kQRhaZN4.m3u8" # TODO: ссыль обновлять в реальном времени
+URL = "https://msk.rtsp.me/IiYMwz8Yv7raBS_iJEz7IA/1781911380/hls/kQRhaZN4.m3u8" # TODO: ссылку обновлять в реальном времени
 
 FRAME_1_PATH = "frame1.jpg"
 FRAME_2_PATH = "frame2.jpg"

@@ -17,7 +17,7 @@ def build_logger(name: str, filename: str):
     handler = RotatingFileHandler(
         LOG_DIR / filename,
         maxBytes=10 * 1024 * 1024,  # 10 MB
-        backupCount=3,
+        backupCount=1,
         encoding="utf-8",
     )
 
