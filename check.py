@@ -1,6 +1,11 @@
 from analyzer import check_cableway
 from db import save_check
-from datetime import datetime
+
+from logger import build_logger
+logger = build_logger(
+    "cron",
+    "cron.log",
+)
 
 def main():
     result = check_cableway()
@@ -11,8 +16,7 @@ def main():
         reason=result["reason"],
     )
 
-    # TODO: add normal logging system
-    print(f"[{datetime.now().isoformat()}] {result}")
+    logger.info(result)
 
 if __name__ == "__main__":
     main()

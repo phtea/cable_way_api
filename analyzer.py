@@ -15,6 +15,12 @@ from config import (
     ROI_Y2,
 )
 
+# Loggers
+from logger import build_logger
+logger = build_logger(
+    "cron",
+    "cron.log",
+)
 
 # TODO: add retries
 def grab_two_frames():
@@ -39,7 +45,7 @@ def grab_two_frames():
     )
 
     if result.returncode != 0:
-        print(result.stderr)
+        logger.error(result.stderr)
         return False
 
     return Path(FRAME_1_PATH).exists() and Path(FRAME_2_PATH).exists()
