@@ -1,5 +1,4 @@
 import subprocess
-import time
 from pathlib import Path
 
 import cv2
@@ -18,31 +17,32 @@ from config import (
 
 
 # TODO: add retries
-def grab_frame(path: str) -> bool:
+def grab_two_frames():
     cmd = [
         "ffmpeg",
-        "-y",
         "-hide_banner",
         "-loglevel", "error",
         "-rw_timeout", "15000000",
         "-user_agent", "Mozilla/5.0",
+        "-live_start_index", "-1",
         "-i", URL,
-        "-frames:v", "1",
-        path,
+        "-vf", f"fps=1/{SECONDS_BETWEEN_FRAMES}",
+        "-frames:v", "2",
+        "frame%d.jpg",
     ]
 
     result = subprocess.run(
         cmd,
         capture_output=True,
         text=True,
-        timeout=25,
+        timeout=SECONDS_BETWEEN_FRAMES + 30,
     )
 
     if result.returncode != 0:
         print(result.stderr)
         return False
 
-    return Path(path).exists() and Path(path).stat().st_size > 0
+    return Path(FRAME_1_PATH).exists() and Path(FRAME_2_PATH).exists()
 
 
 def calc_motion_score(frame1_path: str, frame2_path: str) -> float:
@@ -74,11 +74,9 @@ def calc_motion_score(frame1_path: str, frame2_path: str) -> float:
 
 
 def check_cableway():
-    ok1 = grab_frame(FRAME_1_PATH)
-    time.sleep(SECONDS_BETWEEN_FRAMES)
-    ok2 = grab_frame(FRAME_2_PATH)
+    ok = grab_two_frames()
 
-    if not ok1 or not ok2:
+    if not ok:
         return {
             "status": "unknown",
             "motion_score": 0,
